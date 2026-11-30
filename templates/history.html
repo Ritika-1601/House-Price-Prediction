@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History | HousePred</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav class="navbar">
+        <h2> HousePred</h2>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/predict">Predict Price</a>
+            <a href="/evaluation">Evaluation</a>
+            <a href="/history">History</a>
+            <a href="/about">About</a>
+
+            <button class="theme-toggle" onclick="toggleTheme()">
+                🌙 Dark Mode
+            </button>
+        </div>
+    </nav>
+
+    <section class="history-header">
+        <span class="tag">YOUR PREDICTIONS</span>
+        <h1>PREDICTION HISTORY</h1>
+        <p>Manage and review your previously predicted house prices.</p>
+    </section>
+
+    <div class="history-container">
+
+        <h2> SAVE PREDICTIONS</h2>
+
+        <div class="history-count">
+            <div>
+                <span>Total Houses Predicted</span>
+                <br>
+                <strong>{{ predictions|length }}</strong>
+            </div>
+
+            <a href="/predict" class="hero-btn">
+                + New Prediction
+            </a>
+        </div>
+
+        {% if predictions %}
+
+        <div class="table-wrapper">
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Area</th>
+                        <th>Bedrooms</th>
+                        <th>Bathrooms</th>
+                        <th>Predicted Price</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in predictions %}
+                    <tr>
+                        <td>#{{ item["id"] }}</td>
+                        <td>{{ item["area"] }} sq.ft.</td>
+                        <td>{{ item["bedrooms"] }}</td>
+                        <td>{{ item["bathrooms"] }}</td>
+
+                        <td class="history-price">
+                            ₹ {{ "{:,.0f}".format(item["predicted_price"]) }}
+                        </td>
+
+                        <td>{{ item["prediction_date"] }}</td>
+
+                        <td>
+                            <form
+                                method="POST"
+                                action="{{ url_for('delete_prediction', prediction_id=item['id']) }}"
+                                onsubmit="return confirmDelete();">
+
+                                <button type="submit" class="delete-btn">
+                                    🗑 Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty-history">
+            <h3>📭 No Predictions Yet</h3>
+            <p>Your house prediction history will appear here.</p>
+
+            <a href="/predict" class="hero-btn">
+                Start Prediction →
+            </a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <footer>
+        <p>House Price Prediction | Python, Flask & Machine Learning</p>
+    </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

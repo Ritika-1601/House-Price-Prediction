@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | HousePred</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <h2 class="brand-name">HousePred</h2>
+
+        <div class="nav-links">
+            <a href="/" class="active">Home</a>
+            <a href="/predict">Predict Price</a>
+            <a href="/evaluation">Evaluation</a>
+            <a href="/history">History</a>
+            <a href="/about">About</a>
+
+            <button class="theme-toggle" onclick="toggleTheme()">
+                Dark Mode
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+
+            <span class="tag">MACHINE LEARNING · REAL ESTATE</span>
+
+            <h1>Discover the True Value of Your Dream Home</h1>
+
+            <p>
+                Make smarter property decisions with machine learning.
+                Enter your house details and get an estimated property
+                price powered by Linear Regression.
+            </p>
+
+            <a href="/predict" class="hero-btn">
+                Explore Price Prediction →
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Project Overview -->
+    <section class="overview">
+
+        <span class="tag">ABOUT HOUSEPRED</span>
+
+        <h2>Smarter Insights for Better Decisions</h2>
+
+        <p>
+            HousePred is a Machine Learning project designed to estimate
+            property prices using important features such as area,
+            bedrooms, bathrooms, stories, parking and furnishing status.
+            It uses a trained Linear Regression model to generate
+            price estimates.
+        </p>
+
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+
+        <span class="tag">EXPLORE THE PLATFORM</span>
+
+        <h2>Everything You Need to Know</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <h3>Price Prediction</h3>
+                <p>
+                    Enter property details and discover its estimated
+                    market value using our trained ML model.
+                </p>
+                <a href="/predict">Try Prediction →</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>Model Evaluation</h3>
+                <p>
+                    Understand model performance through MAE, MSE,
+                    RMSE and R² evaluation metrics.
+                </p>
+                <a href="/evaluation">View Evaluation →</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>Machine Learning</h3>
+                <p>
+                    Explore how Linear Regression learns patterns
+                    from housing data to estimate property prices.
+                </p>
+                <a href="/about">Learn More →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            HousePred | Built with Python, Flask & Machine Learning
+        </p>
+    </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

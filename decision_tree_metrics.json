@@ -1,0 +1,7 @@
+{
+    "algorithm":"Decision Tree Regression",
+    "MAE":4.4233862118,
+    "MSE":35.2075730093,
+    "RMSE":5.9335969706,
+    "R2":0.790130981
+}

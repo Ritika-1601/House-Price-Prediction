@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Project | HousePred</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <h2> HousePred</h2>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/predict">Predict Price</a>
+            <a href="/evaluation">Evaluation</a>
+           <a href="/history">History</a>
+            <a href="/about">About</a>
+        </div>
+    </nav>
+
+    <!-- About Header -->
+    <section class="about-header">
+        <span class="tag">ABOUT THE PROJECT</span>
+
+        <h1>House Price Prediction</h1>
+
+        <p>
+            A Machine Learning based web application
+            that estimates house prices using property features.
+        </p>
+    </section>
+
+    <!-- Project Introduction -->
+    <section class="about-section">
+        <h2>📌 Project Overview</h2>
+
+        <p>
+            House Price Prediction is a Machine Learning project
+            developed to estimate the price of residential properties
+            based on different features such as area, number of bedrooms,
+            bathrooms, stories, parking facilities and furnishing status.
+        </p>
+
+        <p>
+            The application takes property details from the user,
+            processes the input data and uses a trained Linear Regression
+            model to predict the estimated house price.
+        </p>
+    </section>
+
+    <!-- Objective -->
+    <section class="about-section">
+        <h2> Project Objective</h2>
+
+        <p>
+            The main objective of this project is to understand how
+            Machine Learning can be used for predicting house prices.
+            It also demonstrates how a trained ML model can be
+            integrated into a web application using Flask.
+        </p>
+    </section>
+
+    <!-- Technologies -->
+    <section class="about-section">
+        <h2>Technologies Used</h2>
+
+        <div class="about-grid">
+
+            <div class="about-card">
+                <h3>🐍 Python</h3>
+                <p>Used for data processing, model training and prediction.</p>
+            </div>
+
+            <div class="about-card">
+                <h3> Pandas & NumPy</h3>
+                <p>Used for data manipulation and numerical calculations.</p>
+            </div>
+
+            <div class="about-card">
+                <h3>Scikit-learn</h3>
+                <p>Used to train and evaluate the Linear Regression model.</p>
+            </div>
+
+            <div class="about-card">
+                <h3> Flask</h3>
+                <p>Connects the Machine Learning model with the website.</p>
+            </div>
+
+            <div class="about-card">
+                <h3> HTML & CSS</h3>
+                <p>Used to create and design the website interface.</p>
+            </div>
+
+            <div class="about-card">
+                <h3> Joblib</h3>
+                <p>Used to save and load the trained ML model.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Algorithm -->
+    <section class="about-section">
+        <h2>Machine Learning Algorithm</h2>
+
+        <h3>Linear Regression</h3>
+
+        <p>
+            Linear Regression is a supervised Machine Learning
+            algorithm used to predict continuous numerical values.
+            In this project, it learns the relationship between
+            house features and their prices.
+        </p>
+
+        <p>
+            After training, the model uses the given property
+            details to estimate the house price.
+        </p>
+    </section>
+
+    <!-- Dataset -->
+    <section class="about-section">
+        <h2>Dataset Information</h2>
+
+        <p>
+            This project uses a housing dataset containing
+            545 records and 13 columns.
+        </p>
+
+        <ul class="dataset-list">
+            <li>Target Variable: Price</li>
+            <li>Input Features: Area, Bedrooms, Bathrooms, Stories, Parking and other property features</li>
+            <li>Data Processing: One-Hot Encoding for categorical features</li>
+            <li>Train-Test Split: 80% training and 20% testing</li>
+        </ul>
+    </section>
+
+    <!-- Workflow -->
+    <section class="about-section">
+        <h2> How the Project Works</h2>
+
+        <div class="workflow-list">
+            <p><b>1.</b> Collect and load the housing dataset.</p>
+            <p><b>2.</b> Explore and prepare the dataset.</p>
+            <p><b>3.</b> Split the data into training and testing sets.</p>
+            <p><b>4.</b> Train the Linear Regression model.</p>
+            <p><b>5.</b> Evaluate the model using performance metrics.</p>
+            <p><b>6.</b> Integrate the trained model with Flask.</p>
+            <p><b>7.</b> Predict house prices using user input.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>House Price Prediction | Built using Python, Flask & Machine Learning</p>
+    </footer>
+
+</div>
+
+
+
+<script>
+    function applyTheme() {
+        const isDark = localStorage.getItem("theme") === "dark";
+
+        document.body.classList.toggle("dark-mode", isDark);
+
+        const button = document.querySelector(".theme-toggle");
+
+        if (button) {
+            button.textContent = isDark
+                ? "☀️ Light Mode"
+                : "🌙 Dark Mode";
+        }
+    }
+
+    function toggleTheme() {
+        const isDark = document.body.classList.toggle("dark-mode");
+
+        localStorage.setItem(
+            "theme",
+            isDark ? "dark" : "light"
+        );
+
+        applyTheme();
+    }
+
+    applyTheme();
+</script>
+
+
+</body>
+</html>

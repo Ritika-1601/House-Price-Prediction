@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Valuation | HousePred</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <h2 class="brand-name">HousePred</h2>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/predict" class="active">Predict Price</a>
+            <a href="/evaluation">Evaluation</a>
+            <a href="/history">History</a>
+            <a href="/about">About</a>
+
+            <button class="theme-toggle" onclick="toggleTheme()">
+                Dark Mode
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Heading -->
+    <section class="prediction-heading">
+        <span class="tag">PROPERTY VALUATION STUDIO</span>
+
+        <h1>Find the Value of Your Home</h1>
+
+        <p>
+            Every property has a story. Tell us about yours and discover
+            its estimated value with our Machine Learning model.
+        </p>
+
+        <div class="prediction-highlights">
+            <span>12 Property Features</span>
+            <span>Linear Regression</span>
+            <span>Instant Estimate</span>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="prediction-container">
+
+        <div class="form-top">
+            <div>
+                <span class="section-kicker">PROPERTY DETAILS</span>
+                <h2>Tell Us About Your Property</h2>
+                <p class="form-description">
+                    Complete the details below to calculate your estimated house price.
+                </p>
+            </div>
+
+            <div class="form-count">01 / 12</div>
+        </div>
+
+        <form action="/predict" method="POST">
+
+            <div class="form-section-title">
+                <span class="section-number">01</span>
+                <div>
+                    <h3>Basic Information</h3>
+                    <p>Size and structure of your house</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="area">Area (Square Feet)</label>
+                    <input id="area" type="number" name="area"
+                        placeholder="e.g. 3000" min="1" required>
+                </div>
+
+                <div class="field">
+                    <label for="bedrooms">Number of Bedrooms</label>
+                    <input id="bedrooms" type="number" name="bedrooms"
+                        placeholder="e.g. 3" min="1" required>
+                </div>
+
+                <div class="field">
+                    <label for="bathrooms">Number of Bathrooms</label>
+                    <input id="bathrooms" type="number" name="bathrooms"
+                        placeholder="e.g. 2" min="1" required>
+                </div>
+
+                <div class="field">
+                    <label for="stories">Number of Stories</label>
+                    <input id="stories" type="number" name="stories"
+                        placeholder="e.g. 2" min="1" required>
+                </div>
+
+                <div class="field">
+                    <label for="parking">Parking Spaces</label>
+                    <input id="parking" type="number" name="parking"
+                        placeholder="e.g. 1" min="0" required>
+                </div>
+
+            </div>
+
+            <div class="form-divider"></div>
+
+            <div class="form-section-title">
+                <span class="section-number">02</span>
+                <div>
+                    <h3>Property Amenities</h3>
+                    <p>Features and facilities available</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="mainroad">Main Road Access</label>
+                    <select id="mainroad" name="mainroad" required>
+                        <option value="">Choose an option</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="guestroom">Guest Room</label>
+                    <select id="guestroom" name="guestroom" required>
+                        <option value="">Choose an option</option>
+                        <option value="yes">Available</option>
+                        <option value="no">Not Available</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="basement">Basement</label>
+                    <select id="basement" name="basement" required>
+                        <option value="">Choose an option</option>
+                        <option value="yes">Available</option>
+                        <option value="no">Not Available</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="hotwaterheating">Hot Water Heating</label>
+                    <select id="hotwaterheating" name="hotwaterheating" required>
+                        <option value="">Choose an option</option>
+                        <option value="yes">Available</option>
+                        <option value="no">Not Available</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="airconditioning">Air Conditioning</label>
+                    <select id="airconditioning" name="airconditioning" required>
+                        <option value="">Choose an option</option>
+                        <option value="yes">Available</option>
+                        <option value="no">Not Available</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="prefarea">Preferred Area</label>
+                    <select id="prefarea" name="prefarea" required>
+                        <option value="">Choose an option</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="furnishingstatus">Furnishing Status</label>
+                    <select id="furnishingstatus" name="furnishingstatus" required>
+                        <option value="">Choose an option</option>
+                        <option value="furnished">Furnished</option>
+                        <option value="semi-furnished">Semi-Furnished</option>
+                        <option value="unfurnished">Unfurnished</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-bottom">
+                <p>Your information will be used to generate an estimated price.</p>
+
+                <button type="submit" class="predict-btn">
+                    Calculate Property Value →
+                </button>
+            </div>
+
+        </form>
+
+        <!-- Prediction Result -->
+        {% if prediction %}
+        <div class="result">
+            <span class="section-kicker">VALUATION COMPLETE</span>
+            <p>YOUR ESTIMATED PROPERTY VALUE</p>
+
+            <h1>₹ {{ prediction }}</h1>
+
+            <p class="result-note">
+                Estimated using our trained Linear Regression model.
+                This is a model-generated estimate, not a guaranteed market price.
+            </p>
+
+            <a href="/predict" class="try-again">
+                Calculate Another Property →
+            </a>
+        </div>
+        {% endif %}
+
+    </section>
+
+    <footer>
+        <p>HousePred | Built with Python, Flask & Machine Learning</p>
+    </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
